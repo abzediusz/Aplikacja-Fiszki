@@ -28,7 +28,7 @@ data class FlashcardEntity(
     val pojecie: String,
     val definicja: String,
     val kolejnosc: Int = 0,
-    val wrongCount: Int = 0 // <- Licznik błędów dla danej fiszki
+    val wrongCount: Int = 0
 )
 
 @Entity(tableName = "study_sessions")
@@ -81,7 +81,7 @@ interface FlashcardDao {
         deleteSet(setId)
     }
 
-    // --- NOWE METODY STATYSTYK ---
+
     @Insert
     suspend fun insertSession(session: StudySessionEntity)
 

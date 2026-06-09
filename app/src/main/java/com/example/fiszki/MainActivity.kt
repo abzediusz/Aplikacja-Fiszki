@@ -61,7 +61,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.util.*
 
-// --- Data Models ---
+
 data class Flashcard(val pojecie: String, val definicja: String, val wrongCount: Int = 0)
 data class FlashcardSet(val id: String = UUID.randomUUID().toString(), val name: String, val cards: List<Flashcard>)
 data class FlashcardDraft(val pojecie: String = "", val definicja: String = "")
@@ -80,7 +80,7 @@ class MainActivity : ComponentActivity() {
                 var showSplash by remember { mutableStateOf(true) }
 
                 LaunchedEffect(Unit) {
-                    delay(2500) // Splash duration
+                    delay(2500)
                     showSplash = false
                 }
 
@@ -242,7 +242,7 @@ fun FlashcardApp(viewModel: FlashcardViewModel) {
 
     var qrSetToExport by remember { mutableStateOf<FlashcardSet?>(null) }
     var showImportDialog by remember { mutableStateOf(false) }
-    var showStatsSetId by remember { mutableStateOf<String?>(null) } // <- Stan wyświetlania statystyk
+    var showStatsSetId by remember { mutableStateOf<String?>(null) }
     var showHistorySetId by remember { mutableStateOf<String?>(null) }
     Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Box(
@@ -357,7 +357,7 @@ fun FlashcardApp(viewModel: FlashcardViewModel) {
     }
 }
 
-// --- SCREENS ---
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -614,8 +614,7 @@ fun StudyScreen(
     onLogSession: (Int, Int) -> Unit,
     onFinish: () -> Unit
 ) {
-    //var answers by remember(flashcards) { mutableStateOf(flashcards.map { "" }) }
-    // Bez klucza (bezpieczne, stan nie zresetuje się podczas trwania tego ekranu)
+
     var answers by remember { mutableStateOf(flashcards.map { "" }) }
     var isVerified by remember { mutableStateOf(false) }
     val correctCount = answers.zip(flashcards).count { it.first.trim().lowercase() == it.second.definicja.trim().lowercase() }
@@ -649,7 +648,7 @@ fun StudyScreen(
                         if (isVerified) {
                             onFinish()
                         } else {
-                            // --- KROK C: Zapisujemy statystyki i błędy w bazie ---
+
                             answers.zip(flashcards).forEach { (answer, card) ->
                                 val isCorrect = answer.trim().lowercase() == card.definicja.trim().lowercase()
                                 if (!isCorrect) {
@@ -753,7 +752,7 @@ fun ScoreHeader(correct: Int, total: Int, percentage: Int) {
     }
 }
 
-// --- APP COMPONENTS ---
+
 
 @Composable
 fun AppSetCard(
@@ -773,7 +772,7 @@ fun AppSetCard(
     ) {
         Column(modifier = Modifier.padding(24.dp)) {
 
-            // SEKCJA GÓRNA: Tytuł zestawu (zajmuje max szerokości) + Śmietnik po prawej
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -796,7 +795,7 @@ fun AppSetCard(
                     )
                 }
 
-                // Ikona kosza odizolowana na górze
+
                 IconButton(onClick = onDelete) {
                     Icon(Icons.Rounded.Delete, null, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.6f))
                 }
@@ -804,7 +803,7 @@ fun AppSetCard(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // SEKCJA ŚRODKOWA: Główne przyciski akcji (NAUKA / QUIZ)
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -827,7 +826,7 @@ fun AppSetCard(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // SEKCJA DOLNA: Reszta ikon rozłożona elegancko i równomiernie pod przyciskami
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
@@ -1140,7 +1139,7 @@ fun EmptyState(onCreate: () -> Unit) {
     }
 }
 
-// --- DIALOGS & HELPERS ---
+
 
 @Composable
 fun QrExportDialog(flashcardSet: FlashcardSet, onDismiss: () -> Unit) {
@@ -1399,18 +1398,18 @@ fun StatsDialog(
                             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f), RoundedCornerShape(16.dp))
                             .padding(16.dp)
                     ) {
-                        // Wiersz zawierający oś Y oraz słupki wykresu
+
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(130.dp), // Delikatnie zwiększona wysokość na podpisy nad słupkami
+                                .height(130.dp),
                             verticalAlignment = Alignment.Bottom
                         ) {
-                            // OŚ Y - Procenty (Szerokość zwiększona do 40.dp zapobiega łamaniu "100%")
+
                             Column(
                                 modifier = Modifier
                                     .width(40.dp)
-                                    .height(100.dp) // Wysokość idealnie zgrana z maksymalną wysokością słupka
+                                    .height(100.dp)
                                     .padding(end = 8.dp),
                                 verticalArrangement = Arrangement.SpaceBetween,
                                 horizontalAlignment = Alignment.End
@@ -1420,7 +1419,7 @@ fun StatsDialog(
                                 Text("0%", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, softWrap = false)
                             }
 
-                            // SŁUPKI WYKRESU
+
                             Row(
                                 modifier = Modifier
                                     .weight(1f)
@@ -1434,7 +1433,7 @@ fun StatsDialog(
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         verticalArrangement = Arrangement.Bottom
                                     ) {
-                                        // Wynik procentowy nad słupkiem
+
                                         if (score > 0f) {
                                             Text(
                                                 text = "${score.toInt()}%",
@@ -1446,7 +1445,7 @@ fun StatsDialog(
                                             )
                                         }
 
-                                        // Słupek (maksymalna wysokość 100.dp dla 100%)
+
                                         Box(
                                             modifier = Modifier
                                                 .width(16.dp)
@@ -1463,15 +1462,15 @@ fun StatsDialog(
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        // OŚ X - Dni tygodnia
+
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            // Margines zmieniony na 40.dp dla idealnego wyrównania z nową szerokością osi Y
+
                             Spacer(modifier = Modifier.width(40.dp))
 
-                            // Nazwy dni rozłożone proporcjonalnie pod słupkami
+
                             Row(
                                 modifier = Modifier.weight(1f),
                                 horizontalArrangement = Arrangement.SpaceBetween
@@ -1543,7 +1542,7 @@ fun HistoryDialog(
     viewModel: FlashcardViewModel,
     onDismiss: () -> Unit
 ) {
-    // Pobieranie sesji na żywo z bazy danych Room
+
     val sessions by viewModel.getSessionsForSet(setId).collectAsState(initial = emptyList())
     val sdf = remember { java.text.SimpleDateFormat("dd.MM.yyyy, HH:mm", java.util.Locale.getDefault()) }
 
@@ -1595,7 +1594,7 @@ fun HistoryDialog(
                                         Text("Wynik: ${session.correctCount} / ${session.totalCount}", fontWeight = FontWeight.Bold)
                                     }
 
-                                    // Kolor odznaki procentowej uzależniony od skuteczności
+
                                     val badgeColor = when {
                                         percentage >= 80 -> AppSuccess
                                         percentage >= 50 -> MaterialTheme.colorScheme.tertiary

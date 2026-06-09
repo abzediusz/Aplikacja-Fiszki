@@ -35,7 +35,7 @@ class FlashcardRepository(private val dao: FlashcardDao) {
         dao.deleteSetComplete(setId)
     }
 
-    // --- NOWE FUNKCJE STATYSTYK ---
+
     suspend fun logSession(setId: String, correctCount: Int, totalCount: Int) {
         dao.insertSession(StudySessionEntity(setId = setId, correctCount = correctCount, totalCount = totalCount, timestamp = System.currentTimeMillis()))
     }

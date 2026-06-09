@@ -30,7 +30,7 @@ class FlashcardViewModel(private val repository: FlashcardRepository) : ViewMode
         }
     }
 
-    // --- NOWE FUNKCJE OBSŁUGI STATYSTYK ---
+
     fun logSession(setId: String, correctCount: Int, totalCount: Int) {
         viewModelScope.launch {
             repository.logSession(setId, correctCount, totalCount)
